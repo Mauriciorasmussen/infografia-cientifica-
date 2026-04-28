@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Infografía · Acuicultura de Truchas</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!--
+  ═══════════════════════════════════════════════════════
+  HOJA DE ESTILOS EXTERNA — para producción, mover todo
+  el bloque <style> a: /css/estilos.css  y enlazar con:
+  <link rel="stylesheet" href="./css/estilos.css" />
+  ═══════════════════════════════════════════════════════
+  -->
+  <style>
+    /* ── Tokens de color ─────────────────────────────── */
+    :root {
+      --azul-prof: #1F4E79;
+      --azul-med:  #2E86AB;
+      --celeste:   #A9D6E5;
+      --verde-agua:#52B788;
+      --verde-cla: #95D5B2;
+      --amarillo:  #FFD166;
+      --rojo:      #EF476F;
+      --gris-osc:  #2B2D42;
+      --gris-cla:  #E9ECEF;
+      --blanco:    #FFFFFF;
+
+      --shadow-card: 0 4px 24px rgba(31,78,121,.10);
+      --shadow-hover: 0 12px 40px rgba(31,78,121,.22);
+      --radius: 18px;
+      --transition: all 0.35s cubic-bezier(.4,0,.2,1);
+    }
+
+    /* ── Reset / base ─────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: linear-gradient(155deg, #ddeef8 0%, var(--gris-cla) 60%, #c8e6f5 100%);
+      min-height: 100vh;
+      color: var(--gris-osc);
+      padding: 2rem 1rem 4rem;
+    }
+
+    /* ── Header ───────────────────────────────────────── */
+    .infografia-header {
+      text-align: center;
+      max-width: 860px;
+      margin: 0 auto 3.5rem;
+      padding: 0 1rem;
+    }
+
+    .infografia-header .eyebrow {
+      display: inline-block;
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--azul-med);
+      background: rgba(46,134,171,.12);
+      padding: .3rem .85rem;
+      border-radius: 50px;
+      margin-bottom: 1.1rem;
+    }
+
+    .infografia-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 900;
+      color: var(--azul-prof);
+      line-height: 1.1;
+      margin-bottom: .85rem;
+    }
+
+    .infografia-header h1 em {
+      font-style: italic;
+      color: var(--azul-med);
+    }
+
+    .infografia-header p {
+      font-size: 1rem;
+      color: #5a6a80;
+      max-width: 560px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    .hover-hint {
+      margin-top: 1.4rem;
+      font-size: .82rem;
+      color: var(--azul-med);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .4rem;
+      opacity: .85;
+    }
+
+    .hover-hint svg { flex-shrink: 0; }
+
+    /* ── Grid principal ───────────────────────────────── */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+      gap: 1.4rem;
+      max-width: 1160px;
+      margin: 0 auto;
+      align-items: start; /* Efecto #15: tarjetas de la misma altura base */
+    }
+
+    /* Tarjeta especial ancha (primera) */
+    .grid .card--wide {
+      grid-column: span 2;
+    }
+    @media (max-width: 680px) {
+      .grid .card--wide { grid-column: span 1; }
+    }
+
+    /* ── Tarjeta base ─────────────────────────────────── */
+    .card {
+      background: var(--blanco);
+      border-radius: var(--radius);
+      padding: 1.6rem 1.5rem 1.5rem;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      /* Efecto #15 – igual altura + crecimiento suave */
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+      border: 1.5px solid transparent;
+    }
+
+    .card:hover,
+    .card:focus-within {
+      transform: translateY(-5px) scale(1.012);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--celeste);
+    }
+
+    /* Banda de color superior */
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--card-accent, var(--azul-med));
+      border-radius: var(--radius) var(--radius) 0 0;
+    }
+
+    /* ── Ícono contenedor ─────────────────────────────── */
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--card-icon-bg, rgba(46,134,171,.12));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      flex-shrink: 0;
+    }
+
+    .card-icon svg {
+      width: 44px;
+      height: 44px;
+      overflow: visible;
+      color: var(--card-accent, var(--azul-med));
+    }
+    .card-icon svg text {
+      fill: currentColor;
+    }
+
+    /* ── Contenido siempre visible ───────────────────── */
+    .card-label {
+      font-size: .7rem;
+      font-weight: 600;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      color: var(--card-accent, var(--azul-med));
+      margin-bottom: .3rem;
+    }
+
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--azul-prof);
+      line-height: 1.3;
+      margin-bottom: .4rem;
+    }
+
+    .card-subtitle {
+      font-size: .82rem;
+      color: #8090a0;
+      line-height: 1.5;
+      margin-bottom: 1rem;
+    }
+
+    /* ── Contenido oculto (Efecto #39 – sombra/reveal) ─ */
+    .card-deep {
+      overflow: hidden;
+      max-height: 0;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: max-height .45s cubic-bezier(.4,0,.2,1),
+                  opacity .3s ease .08s,
+                  transform .35s ease .05s;
+    }
+
+    .card:hover .card-deep,
+    .card:focus-within .card-deep {
+      max-height: 320px;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Separador */
+    .card-divider {
+      height: 1px;
+      background: var(--gris-cla);
+      margin: 0 0 1rem;
+    }
+
+    /* ── Número destacado ─────────────────────────────── */
+    .stat-big {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      font-weight: 900;
+      color: var(--card-accent, var(--azul-med));
+      line-height: 1;
+      margin-bottom: .2rem;
+    }
+
+    .stat-big span {
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: #8090a0;
+    }
+
+    /* ── Gráfico de barras SVG inline ─────────────────── */
+    .chart-wrap {
+      width: 100%;
+      overflow: hidden;
+      border-radius: 8px;
+    }
+
+    .chart-wrap svg { width: 100%; display: block; }
+
+    /* ── Barra horizontal de rango ────────────────────── */
+    .range-bar-wrap { margin-top: .5rem; }
+
+    .range-bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: .72rem;
+      color: #8090a0;
+      margin-bottom: .3rem;
+    }
+
+    .range-track {
+      height: 12px;
+      border-radius: 6px;
+      background: var(--gris-cla);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .range-fill {
+      position: absolute;
+      top: 0; bottom: 0;
+      border-radius: 6px;
+      transition: width .5s ease .2s;
+    }
+
+    /* ── Semáforo ─────────────────────────────────────── */
+    .semaforo { display: flex; flex-direction: column; gap: .5rem; margin-top: .3rem; }
+
+    .semaforo-item {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      font-size: .82rem;
+    }
+
+    .dot {
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ── Pastel SVG mini ──────────────────────────────── */
+    .pie-wrap { display: flex; align-items: center; gap: 1.2rem; margin-top: .4rem; }
+    .pie-legend { display: flex; flex-direction: column; gap: .4rem; font-size: .8rem; }
+    .pie-legend-item { display: flex; align-items: center; gap: .5rem; }
+    .pie-swatch { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+
+    /* ── Footer ───────────────────────────────────────── */
+    .infografia-footer {
+      max-width: 1160px;
+      margin: 3rem auto 0;
+      padding: 1.4rem 1.5rem;
+      background: rgba(255,255,255,.7);
+      border-radius: 14px;
+      backdrop-filter: blur(6px);
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem 2rem;
+      align-items: flex-start;
+      border: 1px solid rgba(169,214,229,.5);
+    }
+
+    .infografia-footer p {
+      font-size: .75rem;
+      color: #6a7a8a;
+      line-height: 1.6;
+    }
+
+    .infografia-footer strong { color: var(--azul-prof); }
+
+    /* ── Responsive tweaks ────────────────────────────── */
+    @media (max-width: 480px) {
+      .stat-big { font-size: 2.1rem; }
+      .card { padding: 1.3rem 1.2rem 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════ ENCABEZADO ═══════════ -->
+<header class="infografia-header">
+  <span class="eyebrow">Acuicultura · Datos clave</span>
+  <h1>Truchas en <em>equilibrio:</em><br>datos que sostienen el cultivo</h1>
+  <p>Un recorrido interactivo por los indicadores esenciales de la acuicultura responsable: producción global, calidad del agua y bienestar de las truchas.</p>
+  <div class="hover-hint">
+    <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+      <circle cx="10" cy="10" r="8"/>
+      <path d="M10 7v3.5l2 2"/>
+    </svg>
+    Pasa el cursor sobre cada tarjeta para revelar los datos
+  </div>
+</header>
+
+<!-- ═══════════ CUADRÍCULA ═══════════ -->
+<!--
+  Para conectar datos externos en el futuro:
+  fetch('./data/acuicultura.json').then(r=>r.json()).then(data => actualizarTarjetas(data));
+  Ver function actualizarTarjetas() al final del script.
+-->
+<main class="grid" aria-label="Indicadores de acuicultura de truchas">
+
+  <!-- ── TARJETA 1: Crecimiento global (ancha) ─────────────────────── -->
+  <article class="card card--wide" style="--card-accent:#2E86AB;--card-icon-bg:rgba(46,134,171,.1);" tabindex="0" aria-label="Crecimiento de la acuicultura">
+    <div class="card-icon">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 71.3 67.9" aria-hidden="true">
+        <g style="isolation:isolate">
+          <text style="fill:currentColor;font-family:MiFuenteMau-Regular,'Mi Fuente Mau';font-size:60px;" transform="translate(12.1 51.3)"><tspan x="0" y="0">A</tspan></text>
+        </g>
+      </svg>
+    </div>
+    <div class="card-label">Producción mundial</div>
+    <div class="card-title">Crecimiento de la acuicultura (2000–2016)</div>
+    <div class="card-subtitle">La producción global casi se duplicó en 16 años, consolidando al sector como motor de la seguridad alimentaria.</div>
+
+    <!-- Contenido profundo -->
+    <div class="card-deep">
+      <div class="card-divider"></div>
+      <div class="chart-wrap">
+        <!-- Gráfico de barras SVG: años seleccionados -->
+        <svg viewBox="0 0 420 140" xmlns="http://www.w3.org/2000/svg" aria-label="Gráfico de producción 2000-2016">
+          <defs>
+            <linearGradient id="gradBar" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2E86AB"/>
+              <stop offset="100%" stop-color="#A9D6E5"/>
+            </linearGradient>
+          </defs>
+          <!-- Eje Y referencia -->
+          <line x1="36" y1="10" x2="36" y2="110" stroke="#E9ECEF" stroke-width="1"/>
+          <text x="30" y="114" font-size="8" fill="#8090a0" text-anchor="end">0</text>
+          <text x="30" y="62" font-size="8" fill="#8090a0" text-anchor="end">40M t</text>
+          <text x="30" y="14" font-size="8" fill="#8090a0" text-anchor="end">80M t</text>
+          <line x1="36" y1="60" x2="410" y2="60" stroke="#E9ECEF" stroke-width="1" stroke-dasharray="4"/>
+          <line x1="36" y1="110" x2="410" y2="110" stroke="#E9ECEF" stroke-width="1"/>
+
+          <!-- Barras: años 2000,2002,2004,2006,2008,2010,2012,2014,2016 -->
+          <!-- Escala: 80M t → 100px height -->
+          <!-- Valores aprox: 41.7, 46, 51, 57, 63, 68, 72, 76, 80 M t -->
+          <g fill="url(#gradBar)" rx="3">
+            <rect x="42"  y="57.9" width="22" height="52.1" rx="3"/> <!-- 41.7 -->
+            <rect x="88"  y="52.5" width="22" height="57.5" rx="3"/> <!-- 46   -->
+            <rect x="134" y="46.3" width="22" height="63.7" rx="3"/> <!-- 51   -->
+            <rect x="180" y="38.8" width="22" height="71.2" rx="3"/> <!-- 57   -->
+            <rect x="226" y="31.3" width="22" height="78.7" rx="3"/> <!-- 63   -->
+            <rect x="272" y="25"   width="22" height="85"   rx="3"/> <!-- 68   -->
+            <rect x="318" y="20"   width="22" height="90"   rx="3"/> <!-- 72   -->
+            <rect x="364" y="15"   width="22" height="95"   rx="3"/> <!-- 76   -->
+          </g>
+          <!-- Barra final destacada -->
+          <rect x="364" y="10" width="22" height="100" rx="3" fill="#1F4E79"/>
+          <text x="375" y="8" font-size="8" fill="#1F4E79" text-anchor="middle" font-weight="700">80M</text>
+
+          <!-- Etiquetas X -->
+          <text x="53"  y="126" font-size="8" fill="#8090a0" text-anchor="middle">2000</text>
+          <text x="99"  y="126" font-size="8" fill="#8090a0" text-anchor="middle">2002</text>
+          <text x="145" y="126" font-size="8" fill="#8090a0" text-anchor="middle">2004</text>
+          <text x="191" y="126" font-size="8" fill="#8090a0" text-anchor="middle">2006</text>
+          <text x="237" y="126" font-size="8" fill="#8090a0" text-anchor="middle">2008</text>
+          <text x="283" y="126" font-size="8" fill="#8090a0" text-anchor="middle">2010</text>
+          <text x="329" y="126" font-size="8" fill="#8090a0" text-anchor="middle">2012</text>
+          <text x="375" y="126" font-size="8" fill="#1F4E79" text-anchor="middle" font-weight="700">2016</text>
+        </svg>
+      </div>
+      <p style="font-size:.75rem;color:#8090a0;margin-top:.5rem;">Fuente: FAO / Stanford Open Virtual Assistant Lab</p>
+    </div>
+  </article>
+
+  <!-- ── TARJETA 2: Tasa de crecimiento anual ───────────────────────── -->
+  <article class="card" style="--card-accent:#52B788;--card-icon-bg:rgba(82,183,136,.12);" tabindex="0" aria-label="Tasa de crecimiento anual">
+    <div class="card-icon">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 71.3 67.9" aria-hidden="true">
+        <g style="isolation:isolate">
+          <text style="fill:currentColor;font-family:MiFuenteMau-Regular,'Mi Fuente Mau';font-size:60px;" transform="translate(12.1 51.3)"><tspan x="0" y="0">e</tspan></text>
+        </g>
+      </svg>
+    </div>
+    <div class="card-label">Tendencia</div>
+    <div class="card-title">Crecimiento anual del sector</div>
+    <div class="card-subtitle">Expansión sostenida durante más de una década.</div>
+
+    <div class="card-deep">
+      <div class="card-divider"></div>
+      <div class="stat-big">5.2<span>% / año</span></div>
+      <div class="chart-wrap" style="margin-top:.8rem;">
+        <!-- Línea de crecimiento estable -->
+        <svg viewBox="0 0 300 90" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="gradLine" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#52B788" stop-opacity=".3"/>
+              <stop offset="100%" stop-color="#52B788" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path d="M10 75 L50 65 L90 58 L130 50 L170 44 L210 36 L250 28 L290 18" fill="none" stroke="#52B788" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M10 75 L50 65 L90 58 L130 50 L170 44 L210 36 L250 28 L290 18 L290 85 L10 85Z" fill="url(#gradLine)"/>
+          <circle cx="290" cy="18" r="4" fill="#52B788"/>
+          <text x="288" y="14" font-size="8" fill="#52B788" text-anchor="middle" font-weight="700">+5.2%</text>
+        </svg>
+      </div>
+    </div>
+  </article>
+
+  <!-- ── TARJETA 3: Oxígeno disuelto ideal ─────────────────────────── -->
+  <article class="card" style="--card-accent:#2E86AB;--card-icon-bg:rgba(169,214,229,.25);" tabindex="0" aria-label="Oxígeno disuelto ideal">
+    <div class="card-icon">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 71.3 67.9" aria-hidden="true">
+        <g style="isolation:isolate">
+          <text style="fill:currentColor;font-family:MiFuenteMau-Regular,'Mi Fuente Mau';font-size:60px;" transform="translate(12.1 51.3)"><tspan x="0" y="0">h</tspan></text>
+        </g>
+      </svg>
+    </div>
+    <div class="card-label">Calidad del agua</div>
+    <div class="card-title">Oxígeno disuelto ideal</div>
+    <div class="card-subtitle">Rango óptimo para el desarrollo de las truchas.</div>
+
+    <div class="card-deep">
+      <div class="card-divider"></div>
+      <div class="stat-big">7–9<span> mg/L</span></div>
+      <div class="range-bar-wrap" style="margin-top:.8rem;">
+        <div class="range-bar-label"><span>0 mg/L</span><span>12 mg/L</span></div>
+        <div class="range-track">
+          <!-- Zona óptima: 7-9 de 12 → left: 58.3% width: 16.7% -->
+          <div class="range-fill" style="left:0;width:58%;background:var(--gris-cla);"></div>
+          <div class="range-fill" style="left:58%;width:17%;background:var(--verde-agua);box-shadow:0 0 8px rgba(82,183,136,.5);"></div>
+        </div>
+        <div class="range-bar-label" style="margin-top:.3rem;"><span style="color:var(--verde-agua);font-weight:600;">← 7 mg/L &nbsp; 9 mg/L →</span></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ── TARJETA 4: Niveles de riesgo de oxígeno ───────────────────── -->
+  <article class="card" style="--card-accent:#EF476F;--card-icon-bg:rgba(239,71,111,.1);" tabindex="0" aria-label="Niveles de riesgo de oxígeno">
+    <div class="card-icon">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 71.3 67.9" aria-hidden="true">
+        <g style="isolation:isolate">
+          <text style="fill:currentColor;font-family:MiFuenteMau-Regular,'Mi Fuente Mau';font-size:60px;" transform="translate(12.1 51.3)"><tspan x="0" y="0">c</tspan></text>
+        </g>
+      </svg>
+    </div>
+    <div class="card-label">Semáforo de riesgo</div>
+    <div class="card-title">Niveles críticos de oxígeno disuelto</div>
+    <div class="card-subtitle">Diferencia los estados de bienestar, estrés y mortalidad.</div>
+
+    <div class="card-deep">
+      <div class="card-divider"></div>
+      <div class="semaforo">
+        <div class="semaforo-item">
+          <span class="dot" style="background:var(--verde-agua);box-shadow:0 0 6px rgba(82,183,136,.6);"></span>
+          <strong>&gt; 7 mg/L</strong>&nbsp;— Óptimo para el cultivo
+        </div>
+        <div class="semaforo-item">
+          <span class="dot" style="background:var(--amarillo);box-shadow:0 0 6px rgba(255,209,102,.6);"></span>
+          <strong>≈ 5 mg/L</strong>&nbsp;— Estrés en los peces
+        </div>
+        <div class="semaforo-item">
+          <span class="dot" style="background:var(--rojo);box-shadow:0 0 6px rgba(239,71,111,.6);"></span>
+          <strong>&lt; 3 mg/L</strong>&nbsp;— Mortal para las truchas
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ── TARJETA 5: pH del agua ─────────────────────────────────────── -->
+  <article class="card" style="--card-accent:#2E86AB;--card-icon-bg:rgba(46,134,171,.1);" tabindex="0" aria-label="Rango de pH del agua">
+    <div class="card-icon">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 71.3 67.9" aria-hidden="true">
+        <g style="isolation:isolate">
+          <text style="fill:currentColor;font-family:MiFuenteMau-Regular,'Mi Fuente Mau';font-size:60px;" transform="translate(12.1 51.3)"><tspan x="0" y="0">g</tspan></text>
+        </g>
+      </svg>
+    </div>
+    <div class="card-label">Química del agua</div>
+    <div class="card-title">Rango de pH ideal</div>
+    <div class="card-subtitle">Condiciones de acidez-alcalinidad para una crianza estable.</div>
+
+    <div class="card-deep">
+      <div class="card-divider"></div>
+      <div class="stat-big">6.5–8.5<span> pH</span></div>
+      <div class="range-bar-wrap" style="margin-top:.8rem;">
+        <div class="range-bar-label"><span>0</span><span>14</span></div>
+        <div class="range-track" style="height:16px;border-radius:8px;">
+          <!-- Escala pH 0-14, zona ideal 6.5-8.5: left=46.4%, width=14.3% -->
+          <div class="range-fill" style="left:0;right:0;background:linear-gradient(90deg,#EF476F 0%,#FFD166 25%,#52B788 46%,#95D5B2 61%,#52B788 75%,#FFD166 88%,#EF476F 100%);opacity:.35;"></div>
+          <div class="range-fill" style="left:46%;width:15%;background:rgba(82,183,136,.85);border-radius:8px;"></div>
+        </div>
+        <div style="font-size:.7rem;color:var(--verde-agua);font-weight:600;margin-top:.35rem;text-align:center;">Zona ideal: 6.5 – 8.5</div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ── TARJETA 6: Amoníaco ────────────────────────────────────────── -->
+  <article class="card" style="--card-accent:#FFD166;--card-icon-bg:rgba(255,209,102,.15);" tabindex="0" aria-label="Nivel de amoníaco permitido">
+    <div class="card-icon">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 71.3 67.9" aria-hidden="true">
+        <g style="isolation:isolate">
+          <text style="fill:currentColor;font-family:MiFuenteMau-Regular,'Mi Fuente Mau';font-size:60px;" transform="translate(12.1 51.3)"><tspan x="0" y="0">i</tspan></text>
+        </g>
+      </svg>
+    </div>
+    <div class="card-label">Toxicidad</div>
+    <div class="card-title">Nivel máximo de amoníaco</div>
+    <div class="card-subtitle">Límite de seguridad para evitar daño a las branquias.</div>
+
+    <div class="card-deep">
+      <div class="card-divider"></div>
+      <div class="stat-big" style="color:var(--amarillo);">&lt;0.02<span> mg/L</span></div>
+      <div class="range-bar-wrap" style="margin-top:.8rem;">
+        <div class="range-bar-label"><span>0 mg/L</span><span>0.10 mg/L</span></div>
+        <div class="range-track">
+          <div class="range-fill" style="left:0;width:20%;background:linear-gradient(90deg,var(--verde-agua),var(--amarillo));"></div>
+          <div style="position:absolute;left:20%;top:-4px;bottom:-4px;width:2px;background:var(--rojo);border-radius:2px;"></div>
+        </div>
+        <div style="font-size:.72rem;color:var(--rojo);margin-top:.4rem;font-weight:600;">⚠ Límite crítico: 0.02 mg/L</div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ── TARJETA 7: Reducción de contaminación ─────────────────────── -->
+  <article class="card" style="--card-accent:#52B788;--card-icon-bg:rgba(82,183,136,.12);" tabindex="0" aria-label="Reducción de contaminación">
+    <div class="card-icon">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 71.3 67.9" aria-hidden="true">
+        <g style="isolation:isolate">
+          <text style="fill:currentColor;font-family:MiFuenteMau-Regular,'Mi Fuente Mau';font-size:60px;" transform="translate(12.1 51.3)"><tspan x="0" y="0">d</tspan></text>
+        </g>
+      </svg>
+    </div>
+    <div class="card-label">Sostenibilidad</div>
+    <div class="card-title">Reducción de contaminación</div>
+    <div class="card-subtitle">Mejora gracias a tecnologías de recirculación (RAS).</div>
+
+    <div class="card-deep">
+      <div class="card-divider"></div>
+      <div class="pie-wrap">
+        <!-- Mini pastel SVG -->
+        <svg viewBox="0 0 80 80" width="80" height="80" xmlns="http://www.w3.org/2000/svg">
+          <!-- Círculo base (35% = lo que queda) -->
+          <circle cx="40" cy="40" r="32" fill="none" stroke="#E9ECEF" stroke-width="14"/>
+          <!-- 65% reducción: stroke-dasharray = 201.06 * 0.65 = 130.7 -->
+          <circle cx="40" cy="40" r="32" fill="none" stroke="#52B788" stroke-width="14"
+                  stroke-dasharray="130.7 70.36"
+                  stroke-dashoffset="50.3"
+                  stroke-linecap="round"
+                  transform="rotate(-90 40 40)"/>
+          <text x="40" y="44" font-size="13" fill="#1F4E79" text-anchor="middle" font-weight="700" font-family="'Playfair Display',serif">65%</text>
+        </svg>
+        <div class="pie-legend">
+          <div class="pie-legend-item"><span class="pie-swatch" style="background:var(--verde-agua);"></span>Reducción (65%)</div>
+          <div class="pie-legend-item"><span class="pie-swatch" style="background:var(--gris-cla);border:1px solid #ccc;"></span>Carga residual (35%)</div>
+          <div style="font-size:.72rem;color:#8090a0;margin-top:.3rem;">vs. sistema convencional</div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ── TARJETA 8: Densidad de cultivo ────────────────────────────── -->
+  <article class="card" style="--card-accent:#1F4E79;--card-icon-bg:rgba(31,78,121,.1);" tabindex="0" aria-label="Densidad de cultivo">
+    <div class="card-icon">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 71.3 67.9" aria-hidden="true">
+        <g style="isolation:isolate">
+          <text style="fill:currentColor;font-family:MiFuenteMau-Regular,'Mi Fuente Mau';font-size:60px;" transform="translate(12.1 51.3)"><tspan x="0" y="0">b</tspan></text>
+        </g>
+      </svg>
+    </div>
+    <div class="card-label">Bienestar animal</div>
+    <div class="card-title">Densidad de cultivo recomendada</div>
+    <div class="card-subtitle">Equilibrio entre rendimiento productivo y bienestar de los peces.</div>
+
+    <div class="card-deep">
+      <div class="card-divider"></div>
+      <div class="stat-big">25–30<span> kg/m³</span></div>
+      <div class="range-bar-wrap" style="margin-top:.8rem;">
+        <div class="range-bar-label"><span>0 kg/m³</span><span>50 kg/m³</span></div>
+        <div class="range-track">
+          <!-- 25-30 kg de 50 = 50%–60% -->
+          <div class="range-fill" style="left:50%;width:10%;background:var(--azul-med);box-shadow:0 0 8px rgba(46,134,171,.4);"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:.7rem;color:#8090a0;margin-top:.3rem;">
+          <span style="color:var(--azul-med);font-weight:600;">Zona recomendada ↑</span>
+          <span>Superpoblación: estrés</span>
+        </div>
+      </div>
+    </div>
+  </article>
+
+</main>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer class="infografia-footer">
+  <p><strong>Fuente:</strong> Stanford University Open Virtual Assistant Lab. (s.f.). <em>Trout farming focusing on water quality, feeding, growth, and management.</em></p>
+  <p><strong>Diseñado por:</strong> Mauricio Grados Rasmussen</p>
+</footer>
+
+<!--
+════════════════════════════════════════════════════════════════════
+SCRIPT EXTERNO — para producción, mover a /js/infografia.js y enlazar:
+<script src="./js/infografia.js" defer></script>
+════════════════════════════════════════════════════════════════════
+-->
+<script defer>
+  /*
+   * ─── Función preparada para datos externos ─────────────────────────
+   * Descomentar y adaptar cuando los datos provengan de un archivo JSON:
+   *
+   * fetch('./data/acuicultura.json')
+   *   .then(r => r.json())
+   *   .then(data => actualizarTarjetas(data))
+   *   .catch(err => console.warn('No se pudo cargar el JSON:', err));
+   *
+   * function actualizarTarjetas(data) {
+   *   // data = [{ id, titulo, valor, unidad, ... }, ...]
+   *   data.forEach(item => {
+   *     const el = document.querySelector(`[data-id="${item.id}"] .stat-big`);
+   *     if (el) el.textContent = item.valor + item.unidad;
+   *   });
+   * }
+   * ────────────────────────────────────────────────────────────────── */
+
+  /* Soporte táctil: tap = toggle del contenido profundo en móvil */
+  document.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('click', () => {
+      const isActive = card.classList.contains('touched');
+      document.querySelectorAll('.card.touched').forEach(c => c.classList.remove('touched'));
+      if (!isActive) card.classList.add('touched');
+    });
+  });
+</script>
+
+<style>
+  /* Clase para soporte táctil en móvil */
+  .card.touched .card-deep {
+    max-height: 320px !important;
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+  }
+</style>
+
+</body>
+</html>
